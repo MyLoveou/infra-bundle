@@ -3,9 +3,9 @@
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
-  push_tags_placeholder: {}
 
 jobs:
   build:
@@ -21,3 +21,38 @@ jobs:
         with:
           name: meta-wheel
           path: dist/*.whl
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta-wheel
+          path: dist
+      - name: Collect package wheels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          for repo in infra-core infra-platforms infra-service infra-media infra-audio infra-toolbox; do
+            gh release download "$tag" --repo "${{ github.repository_owner }}/$repo" --pattern '*.whl' --dir dist --clobber
+          done
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          cp scripts/install-infra.ps1 scripts/install-infra.sh dist/
+          cd dist
+          sha256sum *.whl install-infra.ps1 install-infra.sh > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.whl
+            dist/install-infra.ps1
+            dist/install-infra.sh
+            dist/SHA256SUMS
