@@ -1,0 +1,174 @@
+# 通用二方基础设施（infra）
+
+> 为内部 / 二方项目提供后端二方包、资源池服务、图片处理、AI 去水印、音频文案、系统 / GPU 信息、小说工作流、资源元数据、Vue 3 前端二方包与 Remotion 视频二方包。
+
+- 版本：0.5.0
+- 仓库：https://github.com/MyLoveou/infra
+- 定位：不承载具体业务；提供可复用的采集、资源池、平台适配、图片处理、去水印、音频转写、系统 / GPU 检测、可选小说工作流、元数据、前端组件与视频渲染能力。
+- 机器可读：`catalog.json`（全量）、`catalog.min.json`（精简）、`openapi.json`（HTTP 契约）
+- 服务：`/api/v1`；鉴权：X-API-Key
+
+## 后端二方包（backend-package）
+
+- 安装：`scripts/install-infra.ps1 -Feature platforms`
+- [core.config · 配置加载](index.html#cap-core-config): 从 TOML 读取 Redis、服务、刺猬猫、代理等配置，支持 INFRA_CONFIG 覆盖路径。（何时用：需要读取服务 / 媒体 / 代理配置，或新增配置项时；调用：`infra.core.config.Settings.load`）
+- [core.logging · 统一日志](index.html#cap-core-logging): 提供 get_logger，供服务与后台任务复用。（调用：`infra.core.logging.get_logger`）
+- [core.errors · 错误码与统一响应](index.html#cap-core-errors): InfraError 子类、Code 常量与 ok() 响应信封。（何时用：对外接口要统一错误码与 {code, message, data} 响应时；调用：`infra.core.errors.InfraError`）
+- [core.network · 系统代理网络客户端](index.html#cap-core-network): 读取环境变量 / Windows 注册表代理，创建兼容系统代理的 httpx.AsyncClient。（何时用：需要发 HTTP 请求且要跟随系统代理时；调用：`infra.core.network.get_proxy`）
+- [platforms.registry · 平台适配器注册表](index.html#cap-platforms-registry): 按平台名注册 / 查找适配器，新增平台不需要改核心路由。（调用：`infra.platforms.registry.get`）
+- [platforms.fanqie · 番茄小说适配器](index.html#cap-platforms-fanqie): 移动端搜索 + PC 详情/目录/章节/榜单；PC 详情 404 时降级返回搜索字段。（何时用：要抓番茄小说的搜索 / 详情 / 目录 / 章节 / 榜单时；调用：`infra.platforms.fanqie.api.FanqieAdapter`）
+- [platforms.qidian · 起点适配器](index.html#cap-platforms-qidian): 搜索、书籍、目录、章节、榜单，基于移动站 m.qidian.com。（何时用：要抓起点中文网数据时；调用：`infra.platforms.qidian.api.QidianAdapter`）
+- [platforms.ciweimao · 刺猬猫适配器](index.html#cap-platforms-ciweimao): 登录、搜索、书籍、目录；APP 接口需要 API Key（环境变量或配置）。（调用：`infra.platforms.ciweimao.api.CiweimaoAdapter`）
+- [platforms.pixiv · Pixiv 适配器](index.html#cap-platforms-pixiv): 小说 / 插画搜索与详情，依赖 cookie + 代理。（调用：`infra.platforms.pixiv.api.PixivAdapter`）
+- [platforms.douyin · 抖音 / TikTok token](index.html#cap-platforms-douyin): 生成 ttwid、msToken real/false、device_id。（何时用：需要 ttwid / msToken / device_id 时；调用：`infra.platforms.douyin.tokens.DouyinAdapter`）
+- [platforms.novels · 小说统一入口](index.html#cap-platforms-novels): 统一 fanqie / qidian / ciweimao / pixiv 的搜索、书籍、目录、章节、榜单，并声明站点能力。（何时用：一次查询多个小说站、需要统一字段和 errors 汇总时；调用：`infra.platforms.novels.Novels`）
+- [platforms.normalize · 响应归一化](index.html#cap-platforms-normalize): 书籍 / 视频 / 商品 / 文章统一字段，保留 raw；书籍保留兼容字段。（调用：`infra.platforms.normalize.normalize_book`）
+
+## 后端二方服务（backend-service）
+
+- 安装：`scripts/install-infra.ps1 -Feature service`
+- 运行：`uvicorn infra.api.main:app --reload`
+- [pools.lease · 资源租约语义](index.html#cap-pools-lease): 借 → 用 → 还 / 报废；资源使用确定性 key，默认 60s 租约（可配置）。（何时用：要借还 token / cookie / 设备 / 代理，或新增资源池类型时；调用：`infra.pools.base.ResourcePool`）
+- [pools.token · Token 池](index.html#cap-pools-token): 按 kind 管理 token；后台补量当前自动生成 msToken_false。（何时用：下游请求需要 msToken 之类的 token 时；调用：`infra.pools.token_pool.TokenPool`）
+- [pools.cookie · Cookie 池](index.html#cap-pools-cookie): 管理平台登录态 cookie，通过 /pools/cookie/ingest 外部注入。（何时用：需要平台登录态（如番茄 sessionid）时；调用：`infra.pools.cookie_pool.CookiePool`）
+- [pools.device · 设备池](index.html#cap-pools-device): 管理 device_id，后台自动补随机设备标识。（调用：`infra.pools.device_pool.DevicePool`）
+- [pools.proxy · 代理池](index.html#cap-pools-proxy): 付费代理源 + 测活 + 自动补量，支持按 area / scheme 筛选。（何时用：需要住宅 / 移动代理轮换、按 area 或 scheme 筛选时；调用：`infra.pools.proxy_pool.ProxyPool`）
+- [pools.replenish · 后台补量](index.html#cap-pools-replenish): 按 interval / target 定时补量，逐池隔离异常。（调用：`infra.api.main._replenish_worker`）
+- [storage.redis · Redis 客户端](index.html#cap-storage-redis): 异步 Redis 客户端，供资源池与 API 使用。（调用：`infra.storage.redis_client.async_client`）
+- [api.auth · API Key 鉴权](index.html#cap-api-auth): 通过 X-API-Key 保护 /api/v1 路由；/healthz 不鉴权。（何时用：服务暴露到非回环地址、需要 API Key 鉴权时；调用：`infra.api.deps.verify_api_key`）
+- [api.pools · 资源池 API](index.html#cap-api-pools): 池概览、借出、归还、报废、统计与 cookie 入库。（何时用：下游通过 HTTP 使用资源池，而不是直接 import 时；调用：`GET /api/v1/pools`）
+- [api.platforms · 平台 API](index.html#cap-api-platforms): 番茄 / 起点 / 刺猬猫 / Pixiv / 抖音的搜索、详情、目录、章节、榜单与 token 接口。（调用：`GET /api/v1/fanqie/search`）
+- [api.novels · 小说统一 API](index.html#cap-api-novels): 站点能力、搜索、书籍、目录、章节、榜单的统一入口。（何时用：下游要统一的小说搜索 / 详情 / 目录 / 章节 / 榜单接口时；调用：`GET /api/v1/novels/platforms`）
+- [api.lifecycle · 服务生命周期](index.html#cap-api-lifecycle): 启动后台补量 worker，并按配置自动登录刺猬猫。（调用：`infra.api.main.lifespan`）
+- [api.capabilities · 能力目录 API](index.html#cap-api-capabilities): 公开 GET /api/v1/capabilities，返回结构化项目能力目录。（调用：`GET /api/v1/capabilities`）
+
+## 前端二方包（frontend-package）
+
+- 安装：`pnpm add @infra/vue vue vue-router`
+- [frontend.http · HTTP 与鉴权](index.html#cap-frontend-http): createHttpClient / createAuthHttpClient / HttpError / mapHttpError，支持超时、取消、401 刷新。（何时用：前端项目需要带鉴权刷新的 HTTP 客户端时；调用：`createHttpClient`）
+- [frontend.storage · 前端存储](index.html#cap-frontend-storage): 带命名空间 / TTL 的 storage，以及 cookie 读写；SSR 自动降级。（调用：`createStorage`）
+- [frontend.async · 异步工具](index.html#cap-frontend-async): sleep / debounce / throttle / retry / withTimeout。（调用：`debounce`）
+- [frontend.url · URL 工具](index.html#cap-frontend-url): query 构建 / 解析、媒体 URL 补全与缓存戳。（调用：`buildQuery`）
+- [frontend.format · 展示格式化](index.html#cap-frontend-format): 日期、相对时间、数字、百分比、文件大小。（调用：`formatDate`）
+- [frontend.theme · 主题工具](index.html#cap-frontend-theme): 切换 data-theme、注入 / 清理自定义 CSS、读取 CSS 变量。（调用：`applyBuiltinTheme`）
+- [frontend.utils · 通用小工具](index.html#cap-frontend-utils): EnumLabelMap 与 canGoNext。（调用：`EnumLabelMap`）
+- [frontend.composables · Vue Composables](index.html#cap-frontend-composables): useAsync / usePagedList / useSelection / useAutoRefresh / useToast / useClipboard / useDebouncedRef / useListRouteQuery。（调用：`usePagedList`）
+- [frontend.components · Vue 通用组件](index.html#cap-frontend-components): 列表 / 表单骨架、分页、空态 / 错误态、确认框、Toast、媒体卡片、上传、视图切换。（调用：`AppListShell`）
+- [frontend.directives · Vue 指令](index.html#cap-frontend-directives): vClickOutside：点击元素外部触发回调。（调用：`vClickOutside`）
+
+## 视频生成（video）
+
+- 安装：`pnpm add @infra/video remotion react react-dom`
+- 运行：`pnpm render --data src/data/novels.example.json --out out`
+- [video.render-cli · 视频渲染 CLI](index.html#cap-video-render-cli): 模板模式按 JSON 批量渲染；代码模式支持任意 entry / composition / props。（何时用：要按 JSON 数据批量渲染视频时；调用：`video/scripts/render.mjs`）
+- [video.novel-recommendation · 小说推荐模板](index.html#cap-video-novel-recommendation): 封面 + 书名 + 作者/平台/字数 + 简介 + 标签 + 进度。（调用：`novel-recommendation`）
+- [video.product-showcase · 商品展示模板](index.html#cap-video-product-showcase): 封面 + 标题 + 价格/原价 + 店铺/库存 + 标签。（调用：`product-showcase`）
+- [video.code-mode · 代码模式视频](index.html#cap-video-code-mode): 使用独立 Remotion entry / composition / props，由 TSX 自由组织镜头。（调用：`src/custom/code-example/entry.tsx`）
+
+## 图片处理（media）
+
+- 安装：`scripts/install-infra.ps1 -Feature media`
+- 运行：`python -m infra.media doctor`
+- [media.images · 图片放大与锐化](index.html#cap-media-images): 按 anime / general / face 三种 profile 批量处理图片，支持 Real-CUGAN、Real-ESRGAN、waifu2x、GFPGAN，可用 --sharpen 后处理。（何时用：需要放大 / 锐化图片、提升分辨率时；调用：`python -m infra.media images`）
+- [media.repair · AI 图片修复](index.html#cap-media-repair): 按 general / anime / face / old-photo 等 profile 批量修复图片；old-photo 使用 GFPGAN，输出可写入 sidecar。（何时用：老照片、人脸等需要 AI 修复时；调用：`python -m infra.media repair`）
+- [media.convert · 图片格式转换](index.html#cap-media-convert): 用 ffmpeg 转换 jpg / png / webp / avif / gif / tiff / bmp / jxl，支持质量、批量与目录镜像；安装 ImageMagick 后可转 HEIC / ICO / SVG / PDF / PSD。（何时用：需要把图片转成 jpg / png / webp / avif / gif 等格式，且不改尺寸时；调用：`python -m infra.media convert`）
+- [media.bootstrap · 媒体工具一键安装](index.html#cap-media-bootstrap): 下载并校验 Real-ESRGAN / Real-CUGAN / waifu2x，可用 --with-ffmpeg 安装 ffmpeg/ffprobe；按 SHA256 校验并写入 tools.lock.json。（调用：`python -m infra.media bootstrap`）
+- [media.doctor · 媒体环境检查](index.html#cap-media-doctor): 检查 ffmpeg / ffprobe / 超分二进制 / NVIDIA GPU / Vulkan 环境。（调用：`python -m infra.media doctor`）
+
+## AI 去水印（watermark）
+
+- 安装：`scripts/install-infra.ps1 -Feature watermark`
+- 运行：`infra-watermark doctor`
+- [watermark.image · 图片去水印](index.html#cap-watermark-image): 用显式 mask 或矩形指定水印区域，调用 OpenCV / IOPaint 修复；mask 外像素保持原图，输出 .infra.json sidecar。（何时用：已知水印区域（mask 或矩形）需要去除时；调用：`infra.watermark.remove_watermark`）
+- [watermark.batch · 批量去水印](index.html#cap-watermark-batch): 按目录递归处理图片，支持相对路径 mask 目录或统一矩形区域。（调用：`infra-watermark batch`）
+
+## 音频文案（audio）
+
+- 安装：`scripts/install-infra.ps1 -Feature audio`
+- 运行：`infra-audio doctor`
+- [audio.transcribe · 音频文案提取](index.html#cap-audio-transcribe): 用 ffmpeg 提取 16k 单声道音频，调用 faster-whisper 转写；支持语言自动检测、VAD、时间戳和多种输出格式。（何时用：要从音频 / 视频提取文案或字幕时；调用：`infra.audio.transcribe`）
+- [audio.batch · 批量音频转写](index.html#cap-audio-batch): 按目录递归处理音频 / 视频，输出保持相对路径的文案或字幕文件。（调用：`infra-audio batch`）
+
+## 资源元数据（metadata）
+
+- 安装：`scripts/install-infra.ps1 -Feature metadata`
+- 运行：`python -m infra.metadata probe <path>`
+- [metadata.probe · 图片 / 视频元数据探测](index.html#cap-metadata-probe): 读取单个文件的尺寸、EXIF、ICC、DPI、视频流等元数据，统一输出 JSON；可选计算 SHA256、输出图片 GPS。（何时用：要读取单张图片 / 视频的尺寸、EXIF、ICC、流信息时；调用：`infra.metadata.probe`）
+- [metadata.scan · 批量元数据扫描](index.html#cap-metadata-scan): 递归扫描目录并并发探测图片 / 视频，支持 JSONL 输出，适合本地资源管理器入库。（调用：`infra.metadata.scan`）
+
+## 系统 / GPU 信息（system）
+
+- 安装：`scripts/install-infra.ps1 -Feature system`
+- 运行：`infra-system info`
+- [system.info · 系统信息](index.html#cap-system-info): 查询 OS、CPU、内存、磁盘和 Python 环境，支持 JSON 输出。（调用：`infra.system.collect_system`）
+- [system.gpu · 多 GPU 与混合显卡](index.html#cap-system-gpu): 列出核显 / 独显，分别返回 active display、render、compute；使用 Win32、sysfs、system_profiler 与 nvidia-smi。（何时用：要判断核显 / 独显谁在显示、渲染、计算时；调用：`infra.system.collect_gpu`）
+
+## 小说工作流（novels）
+
+- 安装：`scripts/install-infra.ps1 -Feature novels`
+- 运行：`infra-novels --help`
+- [novels.fetch · 书单采集](index.html#cap-novels-fetch): 读取书单，连接 infra-service 搜索起点 / 番茄 / 刺猬猫，交互或自动选择候选并下载封面。（调用：`infra-novels --list`）
+- [novels.outputs · 资料卡与封面索引](index.html#cap-novels-outputs): 生成小说元数据 JSON、书籍资料.md、书籍链接.md 和封面索引.html。（调用：`infra-novels --from-json`）
+
+## 工程工具（tooling）
+
+- 安装：`scripts/install-infra.ps1 -Feature catalog`
+- [tooling.catalog · 项目目录与浏览器](index.html#cap-tooling-catalog): 结构化记录项目能力，生成 JSON 与静态 HTML 浏览器。（何时用：要查项目有哪些能力，或新增能力后刷新目录时；调用：`python -m infra.catalog`）
+- [tooling.youtube · YouTube 下载脚本](index.html#cap-tooling-youtube): 基于 yt-dlp 的频道 / 视频批量下载，属于边缘工具，不属于运行时包。（调用：`scripts/download_youtube.py`）
+- [tooling.release · 一键发布工具](index.html#cap-tooling-release): 读取项目内 .infra-release.toml，执行测试、构建、commit / push / tag 与 GitHub Release；ship 默认只展示计划，需 --yes 才执行。（调用：`infra.release.cli:main`）
+
+## 常用命令
+
+- 从 GitHub Release 安装：`scripts/install-infra.ps1`
+- 安装核心（源码）：`pip install -e packages/infra-core`
+- 安装平台适配（源码）：`pip install -e packages/infra-core packages/infra-platforms`
+- 安装完整服务（源码）：`pip install -e packages/infra-service`
+- 安装图片处理（源码）：`pip install -e packages/infra-core packages/infra-media`
+- 安装元数据（源码）：`pip install -e packages/infra-core packages/infra-metadata`
+- 安装能力目录（源码）：`pip install -e packages/infra-core packages/infra-catalog`
+- 安装全部依赖（源码）：`pip install -e packages/infra-core packages/infra-platforms packages/infra-catalog packages/infra-media packages/infra-metadata packages/infra-service`
+- 运行 Python 测试：`pytest`
+- 运行 ruff：`ruff check .`
+- 启动 API：`uvicorn infra.api.main:app --reload`
+- 安装前端依赖：`cd web && pnpm install`
+- 前端测试：`cd web && pnpm test`
+- 前端构建：`cd web && pnpm build`
+- 前端 playground：`cd web && pnpm dev`
+- 安装视频依赖：`cd video && pnpm install`
+- 渲染视频：`cd video && pnpm render --data src/data/novels.example.json --out out`
+- 打开 Remotion Studio：`cd video && pnpm dev`
+- 下载并安装媒体工具：`python -m infra.media bootstrap`
+- 检查媒体环境：`python -m infra.media doctor`
+- 图片放大：`python -m infra.media images --profile anime --input in/ --output out/`
+- AI 图片修复：`python -m infra.media repair --profile old-photo --input in/ --output out/`
+- 图片格式转换：`python -m infra.media convert --input in/ --output out/ --to webp`
+- 生成项目目录：`python -m infra.catalog`
+- 校验项目目录：`python -m infra.catalog --check`
+- 探测单个文件元数据：`python -m infra.metadata probe <path>`
+- 批量扫描元数据：`python -m infra.metadata scan <dir> --recursive --jsonl`
+- 查看发布计划：`infra-release plan`
+- 构建发布资产：`infra-release pack`
+- 执行发布：`infra-release ship --tag <tag> --yes`
+- 安装发布工具（源码）：`pip install -e packages/infra-release`
+- 检查去水印环境：`infra-watermark doctor`
+- 单图去水印：`infra-watermark image --input in.jpg --output out.jpg --mask mask.png`
+- 批量去水印：`infra-watermark batch --input in/ --output out/ --mask-dir masks/`
+- 安装去水印工具（源码）：`pip install -e packages/infra-watermark`
+- 检查音频转写环境：`infra-audio doctor`
+- 提取音频文案：`infra-audio transcribe --input in.mp4 --output out.srt --format srt`
+- 批量提取文案：`infra-audio batch --input in/ --output out/ --recursive --format srt`
+- 安装音频工具（源码）：`pip install -e packages/infra-audio`
+- 查询系统信息：`infra-system info --json`
+- 查询多 GPU：`infra-system gpu --json`
+- 检查系统探针：`infra-system doctor`
+- 安装系统工具（源码）：`pip install -e packages/infra-system`
+- 采集书单：`infra-novels --list 书单.txt --out 素材`
+- 自动匹配书单：`infra-novels --auto --list 书单.txt --out 素材`
+- 重新生成资料卡：`infra-novels --from-json 素材/小说元数据.json --out 素材`
+- 安装小说工作流（源码）：`pip install -e packages/infra-novels`
+
+## 深入文档
+
+- [对外接口文档](../接口文档.md): API 约定、错误码、租约语义、下游接入示例
+- [技术调研与决策记录](../技术调研与决策记录.md): 平台接口调研与选型结论
+- [仓库 README](../../README.md): 安装、各包用法、发版流程

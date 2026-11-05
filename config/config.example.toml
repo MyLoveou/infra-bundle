@@ -1,0 +1,38 @@
+[redis]
+url = "redis://localhost:6379/0"
+
+[service]
+host = "127.0.0.1"
+port = 8000
+api_key = ""
+cors_origins = []
+rate_limit_per_minute = 0
+max_body_bytes = 1048576
+lease_ttl = 60
+replenish_interval = 60
+replenish_target = 100
+
+[ciweimao]
+username = ""
+password = ""
+# 刺猬猫 APP API Key；也可用环境变量 CIWEIMAO_API_KEY
+api_key = ""
+
+[proxy]
+source_url = ""
+test_url = "https://www.baidu.com"
+test_timeout = 10.0
+
+[media]
+tool_dir = "tools/media"
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+# 图片格式转换的扩展后端；装好后可转 HEIC / ICO / SVG / PDF / PSD 等
+imagemagick = "magick"
+realesrgan = "realesrgan/realesrgan-ncnn-vulkan.exe"
+realcugan = "realcugan/realcugan-ncnn-vulkan.exe"
+waifu2x = "waifu2x/waifu2x-ncnn-vulkan.exe"
+# GFPGAN 命令，例如 ["python", "C:/tools/GFPGAN/inference_gfpgan.py"]
+gfpgan_command = []
+gfpgan_model = "1.3"
+gpu = "auto"

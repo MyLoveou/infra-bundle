@@ -1,8 +1,10 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 *.egg-info/
 dist/
 build/
 .venv/
 *.whl
+.wheels/
+.pytest_cache/
 .env

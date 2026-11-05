@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0",
+  "server": {
+    "name": "infra",
+    "version": "0.5.0",
+    "description": "为内部 / 二方项目提供后端二方包、资源池服务、图片处理、AI 去水印、音频文案、系统 / GPU 信息、小说工作流、资源元数据、Vue 3 前端二方包与 Remotion 视频二方包。",
+    "base_path": "/api/v1",
+    "auth": "X-API-Key"
+  },
+  "tools": [
+    {
+      "name": "capabilities",
+      "description": "项目能力目录（不鉴权）",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "项目能力目录（不鉴权）",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ciweimao_book",
+      "description": "刺猬猫书籍详情",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "刺猬猫书籍详情",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ciweimao_catalog-api",
+      "description": "刺猬猫 APP 目录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "刺猬猫 APP 目录",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ciweimao_catalog",
+      "description": "刺猬猫目录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "刺猬猫目录",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ciweimao_login",
+      "description": "刺猬猫登录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "annotations": {
+        "title": "刺猬猫登录",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "ciweimao_search",
+      "description": "刺猬猫搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "刺猬猫搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "douyin_tokens",
+      "description": "生成抖音 / TikTok token",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "kinds"
+        ]
+      },
+      "annotations": {
+        "title": "生成抖音 / TikTok token",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "fanqie_book",
+      "description": "番茄书籍详情 / 目录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "番茄书籍详情 / 目录",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "fanqie_chapter",
+      "description": "番茄章节正文",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chapter_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter_id"
+        ]
+      },
+      "annotations": {
+        "title": "番茄章节正文",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "fanqie_rank",
+      "description": "番茄榜单",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "番茄榜单",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "fanqie_search",
+      "description": "番茄搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page_index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "page_count": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "番茄搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_platforms",
+      "description": "小说站点能力列表",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "小说站点能力列表",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_search",
+      "description": "小说多站搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "platform": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "小说多站搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_book",
+      "description": "小说统一书籍详情",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "小说统一书籍详情",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_catalog",
+      "description": "小说统一目录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "小说统一目录",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_chapter",
+      "description": "小说统一章节",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "chapter_id": {
+            "type": "string"
+          },
+          "book_id": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "platform",
+          "chapter_id"
+        ]
+      },
+      "annotations": {
+        "title": "小说统一章节",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "novels_rank",
+      "description": "小说统一榜单",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "rank_type": {
+            "type": "string",
+            "maxLength": 32,
+            "default": ""
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "platform"
+        ]
+      },
+      "annotations": {
+        "title": "小说统一榜单",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pixiv_artwork",
+      "description": "Pixiv 插画详情",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artwork_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artwork_id"
+        ]
+      },
+      "annotations": {
+        "title": "Pixiv 插画详情",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pixiv_novel",
+      "description": "Pixiv 小说详情",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "novel_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "novel_id"
+        ]
+      },
+      "annotations": {
+        "title": "Pixiv 小说详情",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pixiv_search_artworks",
+      "description": "Pixiv 插画搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "Pixiv 插画搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pixiv_search_novels",
+      "description": "Pixiv 小说搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "Pixiv 小说搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pools",
+      "description": "列出全部资源池统计",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "列出全部资源池统计",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pools_cookie_ingest",
+      "description": "向 cookie 池注入登录态",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "maxLength": 32,
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 8192,
+                  "minLength": 1
+                },
+                "session_id": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "expires_at": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "type": "object",
+              "required": [
+                "platform",
+                "value"
+              ]
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "annotations": {
+        "title": "向 cookie 池注入登录态",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "pools_acquire",
+      "description": "借出资源",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "area": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "scheme": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": [
+          "pool"
+        ]
+      },
+      "annotations": {
+        "title": "借出资源",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "pools_invalidate",
+      "description": "报废资源",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "lease_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "pool",
+          "key"
+        ]
+      },
+      "annotations": {
+        "title": "报废资源",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "pools_release",
+      "description": "归还资源",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "lease_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "pool",
+          "key"
+        ]
+      },
+      "annotations": {
+        "title": "归还资源",
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "pools_stats",
+      "description": "查看单个池统计",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pool"
+        ]
+      },
+      "annotations": {
+        "title": "查看单个池统计",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "qidian_book",
+      "description": "起点书籍详情",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "起点书籍详情",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "qidian_catalog",
+      "description": "起点目录",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      },
+      "annotations": {
+        "title": "起点目录",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "qidian_chapter",
+      "description": "起点章节正文",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "chapter_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id",
+          "chapter_id"
+        ]
+      },
+      "annotations": {
+        "title": "起点章节正文",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "qidian_rank",
+      "description": "起点榜单",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rank_type": {
+            "type": "string",
+            "maxLength": 32,
+            "default": ""
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        }
+      },
+      "annotations": {
+        "title": "起点榜单",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "qidian_search",
+      "description": "起点搜索",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page_index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "page_count": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "annotations": {
+        "title": "起点搜索",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "healthz",
+      "description": "存活检查（不鉴权）",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "存活检查（不鉴权）",
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "readyz",
+      "description": "就绪检查，验证 Redis（不鉴权）",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "就绪检查，验证 Redis（不鉴权）",
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

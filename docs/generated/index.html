@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通用二方基础设施 · 能力目录</title>
+<link rel="describedby" href="llms.txt">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080b12;
+  --panel: #101725;
+  --panel-2: #151f31;
+  --text: #e8eefc;
+  --muted: #8fa0bd;
+  --border: #243149;
+  --accent: #60a5fa;
+  --accent-2: #a78bfa;
+  --green: #4ade80;
+  --yellow: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 10% 0%, #14233d 0%, var(--bg) 42%);
+  color: var(--text);
+  font: 15px/1.6 ui-sans-serif, system-ui, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 80px; }
+.hero { display: grid; gap: 18px; margin-bottom: 36px; }
+.eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; }
+.summary { max-width: 900px; margin: 0; color: var(--muted); font-size: 18px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat { padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); min-width: 140px; }
+.stat strong { display: block; font-size: 26px; color: var(--accent); }
+.stat span { color: var(--muted); font-size: 12px; }
+h2 { margin: 44px 0 18px; font-size: 24px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.layer-card, .capability-card, .mini-card {
+  padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel);
+}
+.layer-card h3, .capability-card h3 { margin: 10px 0 4px; font-size: 18px; }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.kind { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.status { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.status-stable { color: var(--green); border-color: #245c3f; }
+.status-optional { color: var(--yellow); border-color: #5f4a17; }
+.status-experimental, .status-beta { color: var(--accent-2); border-color: #4c3b7a; }
+.muted { color: var(--muted); font-size: 13px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #172338; color: #a9c3ea; border: 1px solid #263a59; }
+.entrypoints { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+.notes { margin: 10px 0 0; color: var(--yellow); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+input, select {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font: inherit;
+}
+input { min-width: 240px; flex: 1; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+tr:last-child td { border-bottom: 0; }
+.method { display: inline-block; min-width: 58px; text-align: center; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.method-get { color: #86efac; background: #123323; }
+.method-post { color: #93c5fd; background: #12283f; }
+.mini-card { display: grid; gap: 6px; }
+.mini-card p { margin: 0; }
+.mini-card code { color: var(--accent); overflow-wrap: anywhere; }
+.footer { margin-top: 56px; color: var(--muted); font-size: 12px; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .wrap { padding: 28px 14px 56px; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">infra · capability catalog</div>
+    <h1>通用二方基础设施</h1>
+    <p class="summary">为内部 / 二方项目提供后端二方包、资源池服务、图片处理、AI 去水印、音频文案、系统 / GPU 信息、小说工作流、资源元数据、Vue 3 前端二方包与 Remotion 视频二方包。</p>
+    <div class="stats">
+      <div class="stat"><strong>11</strong><span>层 / Layers</span></div>
+      <div class="stat"><strong>57</strong><span>能力 / Capabilities</span></div>
+      <div class="stat"><strong>34</strong><span>API 端点 / Endpoints</span></div>
+      <div class="stat"><strong>0.5.0</strong><span>版本 / Version</span></div>
+    </div>
+    <p class="muted">不承载具体业务；提供可复用的采集、资源池、平台适配、图片处理、去水印、音频转写、系统 / GPU 检测、可选小说工作流、元数据、前端组件与视频渲染能力。</p>
+    <p class="muted">仓库：<a href="https://github.com/MyLoveou/infra">https://github.com/MyLoveou/infra</a></p>
+  </section>
+
+  <h2>分层</h2>
+  <div class="grid">
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python &gt;= 3.11</span></div>
+  <h3>后端二方包</h3>
+  <p>独立发行包：myloveou-infra-core + myloveou-infra-platforms；导入路径仍是 infra.core / infra.platforms。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature platforms</code></p>
+  <div class="tags"><span class="tag">infra.core</span><span class="tag">infra.platforms</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + FastAPI + Redis</span></div>
+  <h3>后端二方服务</h3>
+  <p>有状态 / 需集中调度的部分：资源池、Redis、HTTP API 与后台补量。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature service</code></p><p><strong>运行：</strong><code>uvicorn infra.api.main:app --reload</code></p>
+  <div class="tags"><span class="tag">infra.pools</span><span class="tag">infra.storage</span><span class="tag">infra.api</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Vue 3 + TypeScript</span></div>
+  <h3>前端二方包</h3>
+  <p>框架无关工具 + Vue composables + 通用组件，通过私有 npm 或 git 依赖使用。</p>
+  <p><strong>安装：</strong><code>pnpm add @infra/vue vue vue-router</code></p>
+  <div class="tags"><span class="tag">@infra/vue</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Node + Remotion</span></div>
+  <h3>视频生成</h3>
+  <p>@infra/video 提供 Remotion 模板 / 组件 / schema；video/ 保留 reference app 与批量渲染 CLI。</p>
+  <p><strong>安装：</strong><code>pnpm add @infra/video remotion react react-dom</code></p><p><strong>运行：</strong><code>pnpm render --data src/data/novels.example.json --out out</code></p>
+  <div class="tags"><span class="tag">video</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + 外部二进制</span></div>
+  <h3>图片处理</h3>
+  <p>本地图片放大 / 修复 / 锐化，调用 Real-ESRGAN、Real-CUGAN、waifu2x、GFPGAN 等成熟工具；格式转换走 ffmpeg，可选 ImageMagick 扩展格式。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature media</code></p><p><strong>运行：</strong><code>python -m infra.media doctor</code></p>
+  <div class="tags"><span class="tag">infra.media</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + OpenCV / IOPaint / LaMa ONNX</span></div>
+  <h3>AI 去水印</h3>
+  <p>图片显式 mask / 矩形去水印；OpenCV 轻量 fallback，可选 IOPaint + LaMa 等 inpainting 模型；只替换 mask 区域。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature watermark</code></p><p><strong>运行：</strong><code>infra-watermark doctor</code></p>
+  <div class="tags"><span class="tag">infra.watermark</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + ffmpeg + faster-whisper</span></div>
+  <h3>音频文案</h3>
+  <p>从音频 / 视频提取文案，支持 txt / srt / vtt / json / jsonl；ffmpeg 抽音频，faster-whisper 负责转写。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature audio</code></p><p><strong>运行：</strong><code>infra-audio doctor</code></p>
+  <div class="tags"><span class="tag">infra.audio</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python &gt;= 3.11 + ffprobe（可选）</span></div>
+  <h3>资源元数据</h3>
+  <p>本地图片 EXIF / 视频流元数据探测与批量扫描，不依赖 GPU，统一输出 JSON。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature metadata</code></p><p><strong>运行：</strong><code>python -m infra.metadata probe &lt;path&gt;</code></p>
+  <div class="tags"><span class="tag">infra.metadata</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + OS native probes</span></div>
+  <h3>系统 / GPU 信息</h3>
+  <p>查询系统、CPU、内存、磁盘和多 GPU；区分 active display / render / compute，不依赖 psutil 或 torch。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature system</code></p><p><strong>运行：</strong><code>infra-system info</code></p>
+  <div class="tags"><span class="tag">infra.system</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python + httpx</span></div>
+  <h3>小说工作流</h3>
+  <p>可选业务工作流：通过 infra-service 搜索书名、下载封面并生成资料卡；平台逻辑仍由 infra-platforms / infra-service 提供。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature novels</code></p><p><strong>运行：</strong><code>infra-novels --help</code></p>
+  <div class="tags"><span class="tag">infra.novels</span></div>
+</article>
+
+<article class="layer-card">
+  <div class="card-top"><span class="kind">Python / Node</span></div>
+  <h3>工程工具</h3>
+  <p>项目目录、构建脚本与可选下载工具；不属于运行时包。</p>
+  <p><strong>安装：</strong><code>scripts/install-infra.ps1 -Feature catalog</code></p>
+  <div class="tags"><span class="tag">infra.catalog</span><span class="tag">scripts</span></div>
+</article></div>
+
+  <h2>能力</h2>
+  <div class="filters">
+    <input id="search" placeholder="搜索能力、模块、entrypoint、标签…" autocomplete="off">
+    <select id="layer-filter"><option value="">全部层</option><option value="backend-package">后端二方包</option><option value="backend-service">后端二方服务</option><option value="frontend-package">前端二方包</option><option value="video">视频生成</option><option value="media">图片处理</option><option value="watermark">AI 去水印</option><option value="audio">音频文案</option><option value="metadata">资源元数据</option><option value="system">系统 / GPU 信息</option><option value="novels">小说工作流</option><option value="tooling">工程工具</option></select>
+    <select id="kind-filter"><option value="">全部类型</option><option value="adapter">adapter</option><option value="api">api</option><option value="cli">cli</option><option value="component">component</option><option value="composable">composable</option><option value="library">library</option><option value="service">service</option><option value="template">template</option><option value="tool">tool</option></select>
+  </div>
+  <div class="grid" id="capability-grid">
+<article class="capability-card" id="cap-core-config" data-layer="backend-package" data-kind="library" data-search="core.config 配置加载 从 toml 读取 redis、服务、刺猬猫、代理等配置，支持 infra_config 覆盖路径。 infra.core config toml infra.core.config.settings.load">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>配置加载</h3>
+  <p class="muted">infra.core</p>
+  <p>从 TOML 读取 Redis、服务、刺猬猫、代理等配置，支持 INFRA_CONFIG 覆盖路径。</p>
+  <div class="tags"><span class="tag">config</span><span class="tag">toml</span></div>
+  <ul class="entrypoints"><li><code>infra.core.config.Settings.load</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-core-logging" data-layer="backend-package" data-kind="library" data-search="core.logging 统一日志 提供 get_logger，供服务与后台任务复用。 infra.core logging infra.core.logging.get_logger">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>统一日志</h3>
+  <p class="muted">infra.core</p>
+  <p>提供 get_logger，供服务与后台任务复用。</p>
+  <div class="tags"><span class="tag">logging</span></div>
+  <ul class="entrypoints"><li><code>infra.core.logging.get_logger</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-core-errors" data-layer="backend-package" data-kind="library" data-search="core.errors 错误码与统一响应 infraerror 子类、code 常量与 ok() 响应信封。 infra.core errors api infra.core.errors.infraerror infra.core.errors.ok">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>错误码与统一响应</h3>
+  <p class="muted">infra.core</p>
+  <p>InfraError 子类、Code 常量与 ok() 响应信封。</p>
+  <div class="tags"><span class="tag">errors</span><span class="tag">api</span></div>
+  <ul class="entrypoints"><li><code>infra.core.errors.InfraError</code></li><li><code>infra.core.errors.ok</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-core-network" data-layer="backend-package" data-kind="library" data-search="core.network 系统代理网络客户端 读取环境变量 / windows 注册表代理，创建兼容系统代理的 httpx.asyncclient。 infra.core http proxy infra.core.network.get_proxy infra.core.network.default_client">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>系统代理网络客户端</h3>
+  <p class="muted">infra.core</p>
+  <p>读取环境变量 / Windows 注册表代理，创建兼容系统代理的 httpx.AsyncClient。</p>
+  <div class="tags"><span class="tag">http</span><span class="tag">proxy</span></div>
+  <ul class="entrypoints"><li><code>infra.core.network.get_proxy</code></li><li><code>infra.core.network.default_client</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-registry" data-layer="backend-package" data-kind="adapter" data-search="platforms.registry 平台适配器注册表 按平台名注册 / 查找适配器，新增平台不需要改核心路由。 infra.platforms registry adapter infra.platforms.registry.get infra.platforms.registry.names">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>平台适配器注册表</h3>
+  <p class="muted">infra.platforms</p>
+  <p>按平台名注册 / 查找适配器，新增平台不需要改核心路由。</p>
+  <div class="tags"><span class="tag">registry</span><span class="tag">adapter</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.registry.get</code></li><li><code>infra.platforms.registry.names</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-fanqie" data-layer="backend-package" data-kind="adapter" data-search="platforms.fanqie 番茄小说适配器 移动端搜索 + pc 详情/目录/章节/榜单；pc 详情 404 时降级返回搜索字段。 infra.platforms novel fanqie infra.platforms.fanqie.api.fanqieadapter">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>番茄小说适配器</h3>
+  <p class="muted">infra.platforms</p>
+  <p>移动端搜索 + PC 详情/目录/章节/榜单；PC 详情 404 时降级返回搜索字段。</p>
+  <div class="tags"><span class="tag">novel</span><span class="tag">fanqie</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.fanqie.api.FanqieAdapter</code></li></ul>
+  <p class="notes">部分 App-only 内容没有 PC 详情，会返回 detail_available=false。</p>
+</article>
+
+<article class="capability-card" id="cap-platforms-qidian" data-layer="backend-package" data-kind="adapter" data-search="platforms.qidian 起点适配器 搜索、书籍、目录、章节、榜单，基于移动站 m.qidian.com。 infra.platforms novel qidian infra.platforms.qidian.api.qidianadapter">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>起点适配器</h3>
+  <p class="muted">infra.platforms</p>
+  <p>搜索、书籍、目录、章节、榜单，基于移动站 m.qidian.com。</p>
+  <div class="tags"><span class="tag">novel</span><span class="tag">qidian</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.qidian.api.QidianAdapter</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-ciweimao" data-layer="backend-package" data-kind="adapter" data-search="platforms.ciweimao 刺猬猫适配器 登录、搜索、书籍、目录；app 接口需要 api key（环境变量或配置）。 infra.platforms novel ciweimao auth infra.platforms.ciweimao.api.ciweimaoadapter">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>刺猬猫适配器</h3>
+  <p class="muted">infra.platforms</p>
+  <p>登录、搜索、书籍、目录；APP 接口需要 API Key（环境变量或配置）。</p>
+  <div class="tags"><span class="tag">novel</span><span class="tag">ciweimao</span><span class="tag">auth</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.ciweimao.api.CiweimaoAdapter</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-pixiv" data-layer="backend-package" data-kind="adapter" data-search="platforms.pixiv pixiv 适配器 小说 / 插画搜索与详情，依赖 cookie + 代理。 infra.platforms novel illustration pixiv infra.platforms.pixiv.api.pixivadapter">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Pixiv 适配器</h3>
+  <p class="muted">infra.platforms</p>
+  <p>小说 / 插画搜索与详情，依赖 cookie + 代理。</p>
+  <div class="tags"><span class="tag">novel</span><span class="tag">illustration</span><span class="tag">pixiv</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.pixiv.api.PixivAdapter</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-douyin" data-layer="backend-package" data-kind="adapter" data-search="platforms.douyin 抖音 / tiktok token 生成 ttwid、mstoken real/false、device_id。 infra.platforms video token douyin infra.platforms.douyin.tokens.douyinadapter">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>抖音 / TikTok token</h3>
+  <p class="muted">infra.platforms</p>
+  <p>生成 ttwid、msToken real/false、device_id。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">token</span><span class="tag">douyin</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.douyin.tokens.DouyinAdapter</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-novels" data-layer="backend-package" data-kind="adapter" data-search="platforms.novels 小说统一入口 统一 fanqie / qidian / ciweimao / pixiv 的搜索、书籍、目录、章节、榜单，并声明站点能力。 infra.platforms novel aggregate infra.platforms.novels.novels">
+  <div class="card-top">
+    <span class="kind">adapter</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>小说统一入口</h3>
+  <p class="muted">infra.platforms</p>
+  <p>统一 fanqie / qidian / ciweimao / pixiv 的搜索、书籍、目录、章节、榜单，并声明站点能力。</p>
+  <div class="tags"><span class="tag">novel</span><span class="tag">aggregate</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.novels.Novels</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-platforms-normalize" data-layer="backend-package" data-kind="library" data-search="platforms.normalize 响应归一化 书籍 / 视频 / 商品 / 文章统一字段，保留 raw；书籍保留兼容字段。 infra.platforms normalize schema infra.platforms.normalize.normalize_book infra.platforms.normalize.normalize_video infra.platforms.normalize.normalize_product infra.platforms.normalize.normalize_article">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>响应归一化</h3>
+  <p class="muted">infra.platforms</p>
+  <p>书籍 / 视频 / 商品 / 文章统一字段，保留 raw；书籍保留兼容字段。</p>
+  <div class="tags"><span class="tag">normalize</span><span class="tag">schema</span></div>
+  <ul class="entrypoints"><li><code>infra.platforms.normalize.normalize_book</code></li><li><code>infra.platforms.normalize.normalize_video</code></li><li><code>infra.platforms.normalize.normalize_product</code></li><li><code>infra.platforms.normalize.normalize_article</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-pools-lease" data-layer="backend-service" data-kind="service" data-search="pools.lease 资源租约语义 借 → 用 → 还 / 报废；资源使用确定性 key，默认 60s 租约（可配置）。 infra.pools pool lease infra.pools.base.resourcepool infra.pools.redis.redispool">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>资源租约语义</h3>
+  <p class="muted">infra.pools</p>
+  <p>借 → 用 → 还 / 报废；资源使用确定性 key，默认 60s 租约（可配置）。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">lease</span></div>
+  <ul class="entrypoints"><li><code>infra.pools.base.ResourcePool</code></li><li><code>infra.pools.redis.RedisPool</code></li></ul>
+  <p class="notes">acquire 原子化并返回 lease_id；过期租约由后台 worker 回收，过期 cookie / token 不再发放。</p>
+</article>
+
+<article class="capability-card" id="cap-pools-token" data-layer="backend-service" data-kind="service" data-search="pools.token token 池 按 kind 管理 token；后台补量当前自动生成 mstoken_false。 infra.pools pool token infra.pools.token_pool.tokenpool">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Token 池</h3>
+  <p class="muted">infra.pools</p>
+  <p>按 kind 管理 token；后台补量当前自动生成 msToken_false。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">token</span></div>
+  <ul class="entrypoints"><li><code>infra.pools.token_pool.TokenPool</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-pools-cookie" data-layer="backend-service" data-kind="service" data-search="pools.cookie cookie 池 管理平台登录态 cookie，通过 /pools/cookie/ingest 外部注入。 infra.pools pool cookie infra.pools.cookie_pool.cookiepool">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Cookie 池</h3>
+  <p class="muted">infra.pools</p>
+  <p>管理平台登录态 cookie，通过 /pools/cookie/ingest 外部注入。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">cookie</span></div>
+  <ul class="entrypoints"><li><code>infra.pools.cookie_pool.CookiePool</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-pools-device" data-layer="backend-service" data-kind="service" data-search="pools.device 设备池 管理 device_id，后台自动补随机设备标识。 infra.pools pool device infra.pools.device_pool.devicepool">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>设备池</h3>
+  <p class="muted">infra.pools</p>
+  <p>管理 device_id，后台自动补随机设备标识。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">device</span></div>
+  <ul class="entrypoints"><li><code>infra.pools.device_pool.DevicePool</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-pools-proxy" data-layer="backend-service" data-kind="service" data-search="pools.proxy 代理池 付费代理源 + 测活 + 自动补量，支持按 area / scheme 筛选。 infra.pools pool proxy infra.pools.proxy_pool.proxypool">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>代理池</h3>
+  <p class="muted">infra.pools</p>
+  <p>付费代理源 + 测活 + 自动补量，支持按 area / scheme 筛选。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">proxy</span></div>
+  <ul class="entrypoints"><li><code>infra.pools.proxy_pool.ProxyPool</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-pools-replenish" data-layer="backend-service" data-kind="service" data-search="pools.replenish 后台补量 按 interval / target 定时补量，逐池隔离异常。 infra.pools pool scheduler infra.api.main._replenish_worker">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>后台补量</h3>
+  <p class="muted">infra.pools</p>
+  <p>按 interval / target 定时补量，逐池隔离异常。</p>
+  <div class="tags"><span class="tag">pool</span><span class="tag">scheduler</span></div>
+  <ul class="entrypoints"><li><code>infra.api.main._replenish_worker</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-storage-redis" data-layer="backend-service" data-kind="service" data-search="storage.redis redis 客户端 异步 redis 客户端，供资源池与 api 使用。 infra.storage redis storage infra.storage.redis_client.async_client">
+  <div class="card-top">
+    <span class="kind">service</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Redis 客户端</h3>
+  <p class="muted">infra.storage</p>
+  <p>异步 Redis 客户端，供资源池与 API 使用。</p>
+  <div class="tags"><span class="tag">redis</span><span class="tag">storage</span></div>
+  <ul class="entrypoints"><li><code>infra.storage.redis_client.async_client</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-auth" data-layer="backend-service" data-kind="api" data-search="api.auth api key 鉴权 通过 x-api-key 保护 /api/v1 路由；/healthz 不鉴权。 infra.api api auth infra.api.deps.verify_api_key">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>API Key 鉴权</h3>
+  <p class="muted">infra.api</p>
+  <p>通过 X-API-Key 保护 /api/v1 路由；/healthz 不鉴权。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">auth</span></div>
+  <ul class="entrypoints"><li><code>infra.api.deps.verify_api_key</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-pools" data-layer="backend-service" data-kind="api" data-search="api.pools 资源池 api 池概览、借出、归还、报废、统计与 cookie 入库。 infra.api api pool get /api/v1/pools post /api/v1/pools/{pool}/acquire">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>资源池 API</h3>
+  <p class="muted">infra.api</p>
+  <p>池概览、借出、归还、报废、统计与 cookie 入库。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">pool</span></div>
+  <ul class="entrypoints"><li><code>GET /api/v1/pools</code></li><li><code>POST /api/v1/pools/{pool}/acquire</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-platforms" data-layer="backend-service" data-kind="api" data-search="api.platforms 平台 api 番茄 / 起点 / 刺猬猫 / pixiv / 抖音的搜索、详情、目录、章节、榜单与 token 接口。 infra.api api platform get /api/v1/fanqie/search get /api/v1/qidian/search">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>平台 API</h3>
+  <p class="muted">infra.api</p>
+  <p>番茄 / 起点 / 刺猬猫 / Pixiv / 抖音的搜索、详情、目录、章节、榜单与 token 接口。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">platform</span></div>
+  <ul class="entrypoints"><li><code>GET /api/v1/fanqie/search</code></li><li><code>GET /api/v1/qidian/search</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-novels" data-layer="backend-service" data-kind="api" data-search="api.novels 小说统一 api 站点能力、搜索、书籍、目录、章节、榜单的统一入口。 infra.api api novel get /api/v1/novels/platforms get /api/v1/novels/search">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>小说统一 API</h3>
+  <p class="muted">infra.api</p>
+  <p>站点能力、搜索、书籍、目录、章节、榜单的统一入口。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">novel</span></div>
+  <ul class="entrypoints"><li><code>GET /api/v1/novels/platforms</code></li><li><code>GET /api/v1/novels/search</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-lifecycle" data-layer="backend-service" data-kind="api" data-search="api.lifecycle 服务生命周期 启动后台补量 worker，并按配置自动登录刺猬猫。 infra.api api lifecycle infra.api.main.lifespan">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>服务生命周期</h3>
+  <p class="muted">infra.api</p>
+  <p>启动后台补量 worker，并按配置自动登录刺猬猫。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">lifecycle</span></div>
+  <ul class="entrypoints"><li><code>infra.api.main.lifespan</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-api-capabilities" data-layer="backend-service" data-kind="api" data-search="api.capabilities 能力目录 api 公开 get /api/v1/capabilities，返回结构化项目能力目录。 infra.api api catalog discovery get /api/v1/capabilities">
+  <div class="card-top">
+    <span class="kind">api</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>能力目录 API</h3>
+  <p class="muted">infra.api</p>
+  <p>公开 GET /api/v1/capabilities，返回结构化项目能力目录。</p>
+  <div class="tags"><span class="tag">api</span><span class="tag">catalog</span><span class="tag">discovery</span></div>
+  <ul class="entrypoints"><li><code>GET /api/v1/capabilities</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-http" data-layer="frontend-package" data-kind="library" data-search="frontend.http http 与鉴权 createhttpclient / createauthhttpclient / httperror / maphttperror，支持超时、取消、401 刷新。 @infra/vue http auth frontend createhttpclient createauthhttpclient maphttperror">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>HTTP 与鉴权</h3>
+  <p class="muted">@infra/vue</p>
+  <p>createHttpClient / createAuthHttpClient / HttpError / mapHttpError，支持超时、取消、401 刷新。</p>
+  <div class="tags"><span class="tag">http</span><span class="tag">auth</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>createHttpClient</code></li><li><code>createAuthHttpClient</code></li><li><code>mapHttpError</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-storage" data-layer="frontend-package" data-kind="library" data-search="frontend.storage 前端存储 带命名空间 / ttl 的 storage，以及 cookie 读写；ssr 自动降级。 @infra/vue storage cookie frontend createstorage getcookie setcookie">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>前端存储</h3>
+  <p class="muted">@infra/vue</p>
+  <p>带命名空间 / TTL 的 storage，以及 cookie 读写；SSR 自动降级。</p>
+  <div class="tags"><span class="tag">storage</span><span class="tag">cookie</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>createStorage</code></li><li><code>getCookie</code></li><li><code>setCookie</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-async" data-layer="frontend-package" data-kind="library" data-search="frontend.async 异步工具 sleep / debounce / throttle / retry / withtimeout。 @infra/vue async frontend debounce throttle retry withtimeout">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>异步工具</h3>
+  <p class="muted">@infra/vue</p>
+  <p>sleep / debounce / throttle / retry / withTimeout。</p>
+  <div class="tags"><span class="tag">async</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>debounce</code></li><li><code>throttle</code></li><li><code>retry</code></li><li><code>withTimeout</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-url" data-layer="frontend-package" data-kind="library" data-search="frontend.url url 工具 query 构建 / 解析、媒体 url 补全与缓存戳。 @infra/vue url frontend buildquery resolvemediaurl withmediacachebust">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>URL 工具</h3>
+  <p class="muted">@infra/vue</p>
+  <p>query 构建 / 解析、媒体 URL 补全与缓存戳。</p>
+  <div class="tags"><span class="tag">url</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>buildQuery</code></li><li><code>resolveMediaUrl</code></li><li><code>withMediaCacheBust</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-format" data-layer="frontend-package" data-kind="library" data-search="frontend.format 展示格式化 日期、相对时间、数字、百分比、文件大小。 @infra/vue format frontend formatdate formatrelativetime formatfilesize">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>展示格式化</h3>
+  <p class="muted">@infra/vue</p>
+  <p>日期、相对时间、数字、百分比、文件大小。</p>
+  <div class="tags"><span class="tag">format</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>formatDate</code></li><li><code>formatRelativeTime</code></li><li><code>formatFileSize</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-theme" data-layer="frontend-package" data-kind="library" data-search="frontend.theme 主题工具 切换 data-theme、注入 / 清理自定义 css、读取 css 变量。 @infra/vue theme frontend applybuiltintheme applyuserthemecss readcssvariable">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>主题工具</h3>
+  <p class="muted">@infra/vue</p>
+  <p>切换 data-theme、注入 / 清理自定义 CSS、读取 CSS 变量。</p>
+  <div class="tags"><span class="tag">theme</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>applyBuiltinTheme</code></li><li><code>applyUserThemeCss</code></li><li><code>readCssVariable</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-utils" data-layer="frontend-package" data-kind="library" data-search="frontend.utils 通用小工具 enumlabelmap 与 cangonext。 @infra/vue utils frontend enumlabelmap cangonext">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>通用小工具</h3>
+  <p class="muted">@infra/vue</p>
+  <p>EnumLabelMap 与 canGoNext。</p>
+  <div class="tags"><span class="tag">utils</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>EnumLabelMap</code></li><li><code>canGoNext</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-composables" data-layer="frontend-package" data-kind="composable" data-search="frontend.composables vue composables useasync / usepagedlist / useselection / useautorefresh / usetoast / useclipboard / usedebouncedref / uselistroutequery。 @infra/vue vue composable frontend usepagedlist uselistroutequery usetoast useselection">
+  <div class="card-top">
+    <span class="kind">composable</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Vue Composables</h3>
+  <p class="muted">@infra/vue</p>
+  <p>useAsync / usePagedList / useSelection / useAutoRefresh / useToast / useClipboard / useDebouncedRef / useListRouteQuery。</p>
+  <div class="tags"><span class="tag">vue</span><span class="tag">composable</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>usePagedList</code></li><li><code>useListRouteQuery</code></li><li><code>useToast</code></li><li><code>useSelection</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-components" data-layer="frontend-package" data-kind="component" data-search="frontend.components vue 通用组件 列表 / 表单骨架、分页、空态 / 错误态、确认框、toast、媒体卡片、上传、视图切换。 @infra/vue vue component frontend applistshell appformshell apptoasthost appmediacard">
+  <div class="card-top">
+    <span class="kind">component</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Vue 通用组件</h3>
+  <p class="muted">@infra/vue</p>
+  <p>列表 / 表单骨架、分页、空态 / 错误态、确认框、Toast、媒体卡片、上传、视图切换。</p>
+  <div class="tags"><span class="tag">vue</span><span class="tag">component</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>AppListShell</code></li><li><code>AppFormShell</code></li><li><code>AppToastHost</code></li><li><code>AppMediaCard</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-frontend-directives" data-layer="frontend-package" data-kind="component" data-search="frontend.directives vue 指令 vclickoutside：点击元素外部触发回调。 @infra/vue vue directive frontend vclickoutside">
+  <div class="card-top">
+    <span class="kind">component</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>Vue 指令</h3>
+  <p class="muted">@infra/vue</p>
+  <p>vClickOutside：点击元素外部触发回调。</p>
+  <div class="tags"><span class="tag">vue</span><span class="tag">directive</span><span class="tag">frontend</span></div>
+  <ul class="entrypoints"><li><code>vClickOutside</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-video-render-cli" data-layer="video" data-kind="cli" data-search="video.render-cli 视频渲染 cli 模板模式按 json 批量渲染；代码模式支持任意 entry / composition / props。 video video cli remotion video/scripts/render.mjs">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>视频渲染 CLI</h3>
+  <p class="muted">video</p>
+  <p>模板模式按 JSON 批量渲染；代码模式支持任意 entry / composition / props。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">cli</span><span class="tag">remotion</span></div>
+  <ul class="entrypoints"><li><code>video/scripts/render.mjs</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-video-novel-recommendation" data-layer="video" data-kind="template" data-search="video.novel-recommendation 小说推荐模板 封面 + 书名 + 作者/平台/字数 + 简介 + 标签 + 进度。 video video template novel novel-recommendation">
+  <div class="card-top">
+    <span class="kind">template</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>小说推荐模板</h3>
+  <p class="muted">video</p>
+  <p>封面 + 书名 + 作者/平台/字数 + 简介 + 标签 + 进度。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">template</span><span class="tag">novel</span></div>
+  <ul class="entrypoints"><li><code>novel-recommendation</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-video-product-showcase" data-layer="video" data-kind="template" data-search="video.product-showcase 商品展示模板 封面 + 标题 + 价格/原价 + 店铺/库存 + 标签。 video video template product product-showcase">
+  <div class="card-top">
+    <span class="kind">template</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>商品展示模板</h3>
+  <p class="muted">video</p>
+  <p>封面 + 标题 + 价格/原价 + 店铺/库存 + 标签。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">template</span><span class="tag">product</span></div>
+  <ul class="entrypoints"><li><code>product-showcase</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-video-code-mode" data-layer="video" data-kind="template" data-search="video.code-mode 代码模式视频 使用独立 remotion entry / composition / props，由 tsx 自由组织镜头。 video video code remotion src/custom/code-example/entry.tsx">
+  <div class="card-top">
+    <span class="kind">template</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>代码模式视频</h3>
+  <p class="muted">video</p>
+  <p>使用独立 Remotion entry / composition / props，由 TSX 自由组织镜头。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">code</span><span class="tag">remotion</span></div>
+  <ul class="entrypoints"><li><code>src/custom/code-example/entry.tsx</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-media-images" data-layer="media" data-kind="cli" data-search="media.images 图片放大与锐化 按 anime / general / face 三种 profile 批量处理图片，支持 real-cugan、real-esrgan、waifu2x、gfpgan，可用 --sharpen 后处理。 infra.media media image upscale sharpen anime face python -m infra.media images">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>图片放大与锐化</h3>
+  <p class="muted">infra.media</p>
+  <p>按 anime / general / face 三种 profile 批量处理图片，支持 Real-CUGAN、Real-ESRGAN、waifu2x、GFPGAN，可用 --sharpen 后处理。</p>
+  <div class="tags"><span class="tag">media</span><span class="tag">image</span><span class="tag">upscale</span><span class="tag">sharpen</span><span class="tag">anime</span><span class="tag">face</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.media images</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-media-repair" data-layer="media" data-kind="cli" data-search="media.repair ai 图片修复 按 general / anime / face / old-photo 等 profile 批量修复图片；old-photo 使用 gfpgan，输出可写入 sidecar。 infra.media media image repair gfpgan sharpen python -m infra.media repair">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>AI 图片修复</h3>
+  <p class="muted">infra.media</p>
+  <p>按 general / anime / face / old-photo 等 profile 批量修复图片；old-photo 使用 GFPGAN，输出可写入 sidecar。</p>
+  <div class="tags"><span class="tag">media</span><span class="tag">image</span><span class="tag">repair</span><span class="tag">gfpgan</span><span class="tag">sharpen</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.media repair</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-media-convert" data-layer="media" data-kind="cli" data-search="media.convert 图片格式转换 用 ffmpeg 转换 jpg / png / webp / avif / gif / tiff / bmp / jxl，支持质量、批量与目录镜像；安装 imagemagick 后可转 heic / ico / svg / pdf / psd。 infra.media media image convert format webp avif python -m infra.media convert">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>图片格式转换</h3>
+  <p class="muted">infra.media</p>
+  <p>用 ffmpeg 转换 jpg / png / webp / avif / gif / tiff / bmp / jxl，支持质量、批量与目录镜像；安装 ImageMagick 后可转 HEIC / ICO / SVG / PDF / PSD。</p>
+  <div class="tags"><span class="tag">media</span><span class="tag">image</span><span class="tag">convert</span><span class="tag">format</span><span class="tag">webp</span><span class="tag">avif</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.media convert</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-media-bootstrap" data-layer="media" data-kind="tool" data-search="media.bootstrap 媒体工具一键安装 下载并校验 real-esrgan / real-cugan / waifu2x，可用 --with-ffmpeg 安装 ffmpeg/ffprobe；按 sha256 校验并写入 tools.lock.json。 infra.media media bootstrap tools ffmpeg installer python -m infra.media bootstrap">
+  <div class="card-top">
+    <span class="kind">tool</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>媒体工具一键安装</h3>
+  <p class="muted">infra.media</p>
+  <p>下载并校验 Real-ESRGAN / Real-CUGAN / waifu2x，可用 --with-ffmpeg 安装 ffmpeg/ffprobe；按 SHA256 校验并写入 tools.lock.json。</p>
+  <div class="tags"><span class="tag">media</span><span class="tag">bootstrap</span><span class="tag">tools</span><span class="tag">ffmpeg</span><span class="tag">installer</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.media bootstrap</code></li></ul>
+  <p class="notes">Windows 已有官方 SHA256；Linux / macOS 的 Real-ESRGAN、Real-CUGAN 可先安装后补哈希；--require-verified 要求全部校验。GFPGAN 依赖单独 Python 环境。</p>
+</article>
+
+<article class="capability-card" id="cap-media-doctor" data-layer="media" data-kind="tool" data-search="media.doctor 媒体环境检查 检查 ffmpeg / ffprobe / 超分二进制 / nvidia gpu / vulkan 环境。 infra.media media doctor tooling python -m infra.media doctor">
+  <div class="card-top">
+    <span class="kind">tool</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>媒体环境检查</h3>
+  <p class="muted">infra.media</p>
+  <p>检查 ffmpeg / ffprobe / 超分二进制 / NVIDIA GPU / Vulkan 环境。</p>
+  <div class="tags"><span class="tag">media</span><span class="tag">doctor</span><span class="tag">tooling</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.media doctor</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-metadata-probe" data-layer="metadata" data-kind="library" data-search="metadata.probe 图片 / 视频元数据探测 读取单个文件的尺寸、exif、icc、dpi、视频流等元数据，统一输出 json；可选计算 sha256、输出图片 gps。 infra.metadata metadata image video exif ffprobe infra.metadata.probe python -m infra.metadata probe">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>图片 / 视频元数据探测</h3>
+  <p class="muted">infra.metadata</p>
+  <p>读取单个文件的尺寸、EXIF、ICC、DPI、视频流等元数据，统一输出 JSON；可选计算 SHA256、输出图片 GPS。</p>
+  <div class="tags"><span class="tag">metadata</span><span class="tag">image</span><span class="tag">video</span><span class="tag">exif</span><span class="tag">ffprobe</span></div>
+  <ul class="entrypoints"><li><code>infra.metadata.probe</code></li><li><code>python -m infra.metadata probe</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-metadata-scan" data-layer="metadata" data-kind="library" data-search="metadata.scan 批量元数据扫描 递归扫描目录并并发探测图片 / 视频，支持 jsonl 输出，适合本地资源管理器入库。 infra.metadata metadata scan batch local-resource-manager infra.metadata.scan python -m infra.metadata scan">
+  <div class="card-top">
+    <span class="kind">library</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>批量元数据扫描</h3>
+  <p class="muted">infra.metadata</p>
+  <p>递归扫描目录并并发探测图片 / 视频，支持 JSONL 输出，适合本地资源管理器入库。</p>
+  <div class="tags"><span class="tag">metadata</span><span class="tag">scan</span><span class="tag">batch</span><span class="tag">local-resource-manager</span></div>
+  <ul class="entrypoints"><li><code>infra.metadata.scan</code></li><li><code>python -m infra.metadata scan</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-tooling-catalog" data-layer="tooling" data-kind="tool" data-search="tooling.catalog 项目目录与浏览器 结构化记录项目能力，生成 json 与静态 html 浏览器。 infra.catalog docs catalog tooling python -m infra.catalog scripts/build_catalog.py">
+  <div class="card-top">
+    <span class="kind">tool</span>
+    <span class="status status-stable">stable</span>
+  </div>
+  <h3>项目目录与浏览器</h3>
+  <p class="muted">infra.catalog</p>
+  <p>结构化记录项目能力，生成 JSON 与静态 HTML 浏览器。</p>
+  <div class="tags"><span class="tag">docs</span><span class="tag">catalog</span><span class="tag">tooling</span></div>
+  <ul class="entrypoints"><li><code>python -m infra.catalog</code></li><li><code>scripts/build_catalog.py</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-tooling-youtube" data-layer="tooling" data-kind="tool" data-search="tooling.youtube youtube 下载脚本 基于 yt-dlp 的频道 / 视频批量下载，属于边缘工具，不属于运行时包。 scripts video download tooling scripts/download_youtube.py">
+  <div class="card-top">
+    <span class="kind">tool</span>
+    <span class="status status-optional">optional</span>
+  </div>
+  <h3>YouTube 下载脚本</h3>
+  <p class="muted">scripts</p>
+  <p>基于 yt-dlp 的频道 / 视频批量下载，属于边缘工具，不属于运行时包。</p>
+  <div class="tags"><span class="tag">video</span><span class="tag">download</span><span class="tag">tooling</span></div>
+  <ul class="entrypoints"><li><code>scripts/download_youtube.py</code></li></ul>
+  <p class="notes">与 infra 核心定位关系较弱，后续可移到独立 tools 仓库。</p>
+</article>
+
+<article class="capability-card" id="cap-tooling-release" data-layer="tooling" data-kind="tool" data-search="tooling.release 一键发布工具 读取项目内 .infra-release.toml，执行测试、构建、commit / push / tag 与 github release；ship 默认只展示计划，需 --yes 才执行。 infra.release release build github cli infra.release.cli:main infra-release plan infra-release pack infra-release ship">
+  <div class="card-top">
+    <span class="kind">tool</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>一键发布工具</h3>
+  <p class="muted">infra.release</p>
+  <p>读取项目内 .infra-release.toml，执行测试、构建、commit / push / tag 与 GitHub Release；ship 默认只展示计划，需 --yes 才执行。</p>
+  <div class="tags"><span class="tag">release</span><span class="tag">build</span><span class="tag">github</span><span class="tag">cli</span></div>
+  <ul class="entrypoints"><li><code>infra.release.cli:main</code></li><li><code>infra-release plan</code></li><li><code>infra-release pack</code></li><li><code>infra-release ship</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-watermark-image" data-layer="watermark" data-kind="cli" data-search="watermark.image 图片去水印 用显式 mask 或矩形指定水印区域，调用 opencv / iopaint 修复；mask 外像素保持原图，输出 .infra.json sidecar。 infra.watermark watermark image inpaint iopaint opencv infra.watermark.remove_watermark infra-watermark image">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>图片去水印</h3>
+  <p class="muted">infra.watermark</p>
+  <p>用显式 mask 或矩形指定水印区域，调用 OpenCV / IOPaint 修复；mask 外像素保持原图，输出 .infra.json sidecar。</p>
+  <div class="tags"><span class="tag">watermark</span><span class="tag">image</span><span class="tag">inpaint</span><span class="tag">iopaint</span><span class="tag">opencv</span></div>
+  <ul class="entrypoints"><li><code>infra.watermark.remove_watermark</code></li><li><code>infra-watermark image</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-watermark-batch" data-layer="watermark" data-kind="cli" data-search="watermark.batch 批量去水印 按目录递归处理图片，支持相对路径 mask 目录或统一矩形区域。 infra.watermark watermark batch image infra-watermark batch">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>批量去水印</h3>
+  <p class="muted">infra.watermark</p>
+  <p>按目录递归处理图片，支持相对路径 mask 目录或统一矩形区域。</p>
+  <div class="tags"><span class="tag">watermark</span><span class="tag">batch</span><span class="tag">image</span></div>
+  <ul class="entrypoints"><li><code>infra-watermark batch</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-audio-transcribe" data-layer="audio" data-kind="cli" data-search="audio.transcribe 音频文案提取 用 ffmpeg 提取 16k 单声道音频，调用 faster-whisper 转写；支持语言自动检测、vad、时间戳和多种输出格式。 infra.audio audio video transcribe whisper subtitle infra.audio.transcribe infra-audio transcribe">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>音频文案提取</h3>
+  <p class="muted">infra.audio</p>
+  <p>用 ffmpeg 提取 16k 单声道音频，调用 faster-whisper 转写；支持语言自动检测、VAD、时间戳和多种输出格式。</p>
+  <div class="tags"><span class="tag">audio</span><span class="tag">video</span><span class="tag">transcribe</span><span class="tag">whisper</span><span class="tag">subtitle</span></div>
+  <ul class="entrypoints"><li><code>infra.audio.transcribe</code></li><li><code>infra-audio transcribe</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-audio-batch" data-layer="audio" data-kind="cli" data-search="audio.batch 批量音频转写 按目录递归处理音频 / 视频，输出保持相对路径的文案或字幕文件。 infra.audio audio batch transcribe infra-audio batch">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>批量音频转写</h3>
+  <p class="muted">infra.audio</p>
+  <p>按目录递归处理音频 / 视频，输出保持相对路径的文案或字幕文件。</p>
+  <div class="tags"><span class="tag">audio</span><span class="tag">batch</span><span class="tag">transcribe</span></div>
+  <ul class="entrypoints"><li><code>infra-audio batch</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-system-info" data-layer="system" data-kind="cli" data-search="system.info 系统信息 查询 os、cpu、内存、磁盘和 python 环境，支持 json 输出。 infra.system system cpu memory disk json infra.system.collect_system infra-system info">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>系统信息</h3>
+  <p class="muted">infra.system</p>
+  <p>查询 OS、CPU、内存、磁盘和 Python 环境，支持 JSON 输出。</p>
+  <div class="tags"><span class="tag">system</span><span class="tag">cpu</span><span class="tag">memory</span><span class="tag">disk</span><span class="tag">json</span></div>
+  <ul class="entrypoints"><li><code>infra.system.collect_system</code></li><li><code>infra-system info</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-system-gpu" data-layer="system" data-kind="cli" data-search="system.gpu 多 gpu 与混合显卡 列出核显 / 独显，分别返回 active display、render、compute；使用 win32、sysfs、system_profiler 与 nvidia-smi。 infra.system gpu nvidia amd intel hybrid json infra.system.collect_gpu infra-system gpu">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>多 GPU 与混合显卡</h3>
+  <p class="muted">infra.system</p>
+  <p>列出核显 / 独显，分别返回 active display、render、compute；使用 Win32、sysfs、system_profiler 与 nvidia-smi。</p>
+  <div class="tags"><span class="tag">gpu</span><span class="tag">nvidia</span><span class="tag">amd</span><span class="tag">intel</span><span class="tag">hybrid</span><span class="tag">json</span></div>
+  <ul class="entrypoints"><li><code>infra.system.collect_gpu</code></li><li><code>infra-system gpu</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-novels-fetch" data-layer="novels" data-kind="cli" data-search="novels.fetch 书单采集 读取书单，连接 infra-service 搜索起点 / 番茄 / 刺猬猫，交互或自动选择候选并下载封面。 infra.novels novels search cover httpx infra-novels --list infra.novels.workflow">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>书单采集</h3>
+  <p class="muted">infra.novels</p>
+  <p>读取书单，连接 infra-service 搜索起点 / 番茄 / 刺猬猫，交互或自动选择候选并下载封面。</p>
+  <div class="tags"><span class="tag">novels</span><span class="tag">search</span><span class="tag">cover</span><span class="tag">httpx</span></div>
+  <ul class="entrypoints"><li><code>infra-novels --list</code></li><li><code>infra.novels.workflow</code></li></ul>
+
+</article>
+
+<article class="capability-card" id="cap-novels-outputs" data-layer="novels" data-kind="cli" data-search="novels.outputs 资料卡与封面索引 生成小说元数据 json、书籍资料.md、书籍链接.md 和封面索引.html。 infra.novels novels metadata html markdown infra-novels --from-json infra-novels --enrich">
+  <div class="card-top">
+    <span class="kind">cli</span>
+    <span class="status status-beta">beta</span>
+  </div>
+  <h3>资料卡与封面索引</h3>
+  <p class="muted">infra.novels</p>
+  <p>生成小说元数据 JSON、书籍资料.md、书籍链接.md 和封面索引.html。</p>
+  <div class="tags"><span class="tag">novels</span><span class="tag">metadata</span><span class="tag">html</span><span class="tag">markdown</span></div>
+  <ul class="entrypoints"><li><code>infra-novels --from-json</code></li><li><code>infra-novels --enrich</code></li></ul>
+
+</article></div>
+
+  <h2>API</h2>
+  <p class="muted">Base：<code>/api/v1</code> · 鉴权：<code>X-API-Key</code></p>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>说明</th></tr></thead>
+    <tbody>
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/capabilities</code></td>
+  <td>项目能力目录（不鉴权）</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/ciweimao/book/{book_id}</code></td>
+  <td>刺猬猫书籍详情</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/ciweimao/catalog-api/{book_id}</code></td>
+  <td>刺猬猫 APP 目录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/ciweimao/catalog/{book_id}</code></td>
+  <td>刺猬猫目录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/ciweimao/login</code></td>
+  <td>刺猬猫登录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/ciweimao/search</code></td>
+  <td>刺猬猫搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/douyin/tokens</code></td>
+  <td>生成抖音 / TikTok token</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/fanqie/book/{book_id}</code></td>
+  <td>番茄书籍详情 / 目录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/fanqie/chapter/{chapter_id}</code></td>
+  <td>番茄章节正文</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/fanqie/rank</code></td>
+  <td>番茄榜单</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/fanqie/search</code></td>
+  <td>番茄搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/platforms</code></td>
+  <td>小说站点能力列表</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/search</code></td>
+  <td>小说多站搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/{platform}/book/{book_id}</code></td>
+  <td>小说统一书籍详情</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/{platform}/catalog/{book_id}</code></td>
+  <td>小说统一目录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/{platform}/chapter/{chapter_id}</code></td>
+  <td>小说统一章节</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/novels/{platform}/rank</code></td>
+  <td>小说统一榜单</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pixiv/artwork/{artwork_id}</code></td>
+  <td>Pixiv 插画详情</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pixiv/novel/{novel_id}</code></td>
+  <td>Pixiv 小说详情</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pixiv/search/artworks</code></td>
+  <td>Pixiv 插画搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pixiv/search/novels</code></td>
+  <td>Pixiv 小说搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pools</code></td>
+  <td>列出全部资源池统计</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/pools/cookie/ingest</code></td>
+  <td>向 cookie 池注入登录态</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/pools/{pool}/acquire</code></td>
+  <td>借出资源</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/pools/{pool}/invalidate</code></td>
+  <td>报废资源</td>
+</tr>
+
+<tr>
+  <td><span class="method method-post">POST</span></td>
+  <td><code>/api/v1/pools/{pool}/release</code></td>
+  <td>归还资源</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/pools/{pool}/stats</code></td>
+  <td>查看单个池统计</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/qidian/book/{book_id}</code></td>
+  <td>起点书籍详情</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/qidian/catalog/{book_id}</code></td>
+  <td>起点目录</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/qidian/chapter/{book_id}/{chapter_id}</code></td>
+  <td>起点章节正文</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/qidian/rank</code></td>
+  <td>起点榜单</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/api/v1/qidian/search</code></td>
+  <td>起点搜索</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/healthz</code></td>
+  <td>存活检查（不鉴权）</td>
+</tr>
+
+<tr>
+  <td><span class="method method-get">GET</span></td>
+  <td><code>/readyz</code></td>
+  <td>就绪检查，验证 Redis（不鉴权）</td>
+</tr></tbody>
+  </table>
+
+  <h2>命令</h2>
+  <table>
+    <thead><tr><th>用途</th><th>命令</th><th>层</th></tr></thead>
+    <tbody>
+<tr>
+  <td>从 GitHub Release 安装</td>
+  <td><code>scripts/install-infra.ps1</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>安装核心（源码）</td>
+  <td><code>pip install -e packages/infra-core</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>安装平台适配（源码）</td>
+  <td><code>pip install -e packages/infra-core packages/infra-platforms</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>安装完整服务（源码）</td>
+  <td><code>pip install -e packages/infra-service</code></td>
+  <td>backend-service</td>
+</tr>
+
+<tr>
+  <td>安装图片处理（源码）</td>
+  <td><code>pip install -e packages/infra-core packages/infra-media</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>安装元数据（源码）</td>
+  <td><code>pip install -e packages/infra-core packages/infra-metadata</code></td>
+  <td>metadata</td>
+</tr>
+
+<tr>
+  <td>安装能力目录（源码）</td>
+  <td><code>pip install -e packages/infra-core packages/infra-catalog</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>安装全部依赖（源码）</td>
+  <td><code>pip install -e packages/infra-core packages/infra-platforms packages/infra-catalog packages/infra-media packages/infra-metadata packages/infra-service</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>运行 Python 测试</td>
+  <td><code>pytest</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>运行 ruff</td>
+  <td><code>ruff check .</code></td>
+  <td>backend-package</td>
+</tr>
+
+<tr>
+  <td>启动 API</td>
+  <td><code>uvicorn infra.api.main:app --reload</code></td>
+  <td>backend-service</td>
+</tr>
+
+<tr>
+  <td>安装前端依赖</td>
+  <td><code>cd web &amp;&amp; pnpm install</code></td>
+  <td>frontend-package</td>
+</tr>
+
+<tr>
+  <td>前端测试</td>
+  <td><code>cd web &amp;&amp; pnpm test</code></td>
+  <td>frontend-package</td>
+</tr>
+
+<tr>
+  <td>前端构建</td>
+  <td><code>cd web &amp;&amp; pnpm build</code></td>
+  <td>frontend-package</td>
+</tr>
+
+<tr>
+  <td>前端 playground</td>
+  <td><code>cd web &amp;&amp; pnpm dev</code></td>
+  <td>frontend-package</td>
+</tr>
+
+<tr>
+  <td>安装视频依赖</td>
+  <td><code>cd video &amp;&amp; pnpm install</code></td>
+  <td>video</td>
+</tr>
+
+<tr>
+  <td>渲染视频</td>
+  <td><code>cd video &amp;&amp; pnpm render --data src/data/novels.example.json --out out</code></td>
+  <td>video</td>
+</tr>
+
+<tr>
+  <td>打开 Remotion Studio</td>
+  <td><code>cd video &amp;&amp; pnpm dev</code></td>
+  <td>video</td>
+</tr>
+
+<tr>
+  <td>下载并安装媒体工具</td>
+  <td><code>python -m infra.media bootstrap</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>检查媒体环境</td>
+  <td><code>python -m infra.media doctor</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>图片放大</td>
+  <td><code>python -m infra.media images --profile anime --input in/ --output out/</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>AI 图片修复</td>
+  <td><code>python -m infra.media repair --profile old-photo --input in/ --output out/</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>图片格式转换</td>
+  <td><code>python -m infra.media convert --input in/ --output out/ --to webp</code></td>
+  <td>media</td>
+</tr>
+
+<tr>
+  <td>生成项目目录</td>
+  <td><code>python -m infra.catalog</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>校验项目目录</td>
+  <td><code>python -m infra.catalog --check</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>探测单个文件元数据</td>
+  <td><code>python -m infra.metadata probe &lt;path&gt;</code></td>
+  <td>metadata</td>
+</tr>
+
+<tr>
+  <td>批量扫描元数据</td>
+  <td><code>python -m infra.metadata scan &lt;dir&gt; --recursive --jsonl</code></td>
+  <td>metadata</td>
+</tr>
+
+<tr>
+  <td>查看发布计划</td>
+  <td><code>infra-release plan</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>构建发布资产</td>
+  <td><code>infra-release pack</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>执行发布</td>
+  <td><code>infra-release ship --tag &lt;tag&gt; --yes</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>安装发布工具（源码）</td>
+  <td><code>pip install -e packages/infra-release</code></td>
+  <td>tooling</td>
+</tr>
+
+<tr>
+  <td>检查去水印环境</td>
+  <td><code>infra-watermark doctor</code></td>
+  <td>watermark</td>
+</tr>
+
+<tr>
+  <td>单图去水印</td>
+  <td><code>infra-watermark image --input in.jpg --output out.jpg --mask mask.png</code></td>
+  <td>watermark</td>
+</tr>
+
+<tr>
+  <td>批量去水印</td>
+  <td><code>infra-watermark batch --input in/ --output out/ --mask-dir masks/</code></td>
+  <td>watermark</td>
+</tr>
+
+<tr>
+  <td>安装去水印工具（源码）</td>
+  <td><code>pip install -e packages/infra-watermark</code></td>
+  <td>watermark</td>
+</tr>
+
+<tr>
+  <td>检查音频转写环境</td>
+  <td><code>infra-audio doctor</code></td>
+  <td>audio</td>
+</tr>
+
+<tr>
+  <td>提取音频文案</td>
+  <td><code>infra-audio transcribe --input in.mp4 --output out.srt --format srt</code></td>
+  <td>audio</td>
+</tr>
+
+<tr>
+  <td>批量提取文案</td>
+  <td><code>infra-audio batch --input in/ --output out/ --recursive --format srt</code></td>
+  <td>audio</td>
+</tr>
+
+<tr>
+  <td>安装音频工具（源码）</td>
+  <td><code>pip install -e packages/infra-audio</code></td>
+  <td>audio</td>
+</tr>
+
+<tr>
+  <td>查询系统信息</td>
+  <td><code>infra-system info --json</code></td>
+  <td>system</td>
+</tr>
+
+<tr>
+  <td>查询多 GPU</td>
+  <td><code>infra-system gpu --json</code></td>
+  <td>system</td>
+</tr>
+
+<tr>
+  <td>检查系统探针</td>
+  <td><code>infra-system doctor</code></td>
+  <td>system</td>
+</tr>
+
+<tr>
+  <td>安装系统工具（源码）</td>
+  <td><code>pip install -e packages/infra-system</code></td>
+  <td>system</td>
+</tr>
+
+<tr>
+  <td>采集书单</td>
+  <td><code>infra-novels --list 书单.txt --out 素材</code></td>
+  <td>novels</td>
+</tr>
+
+<tr>
+  <td>自动匹配书单</td>
+  <td><code>infra-novels --auto --list 书单.txt --out 素材</code></td>
+  <td>novels</td>
+</tr>
+
+<tr>
+  <td>重新生成资料卡</td>
+  <td><code>infra-novels --from-json 素材/小说元数据.json --out 素材</code></td>
+  <td>novels</td>
+</tr>
+
+<tr>
+  <td>安装小说工作流（源码）</td>
+  <td><code>pip install -e packages/infra-novels</code></td>
+  <td>novels</td>
+</tr></tbody>
+  </table>
+
+  <h2>包</h2>
+  <div class="grid">
+<div class="mini-card">
+  <strong>myloveou-infra-core</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>核心：配置 / 日志 / 错误 / 网络</p>
+  <code>scripts/install-infra.ps1 -Feature core</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-platforms</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>平台适配器</p>
+  <code>scripts/install-infra.ps1 -Feature platforms</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-service</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>资源池 + Redis + FastAPI</p>
+  <code>scripts/install-infra.ps1 -Feature service</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-media</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>图片放大 / 修复 / 锐化 CLI</p>
+  <code>scripts/install-infra.ps1 -Feature media</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-metadata</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>图片 / 视频元数据探测</p>
+  <code>scripts/install-infra.ps1 -Feature metadata</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-catalog</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>能力目录</p>
+  <code>scripts/install-infra.ps1 -Feature catalog</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-release</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>跨项目发布 CLI（构建 / git / GitHub Release）</p>
+  <code>scripts/install-infra.ps1 -Feature release</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-watermark</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>图片去水印（OpenCV / IOPaint）</p>
+  <code>scripts/install-infra.ps1 -Feature watermark</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-audio</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>音频 / 视频文案提取（faster-whisper）</p>
+  <code>scripts/install-infra.ps1 -Feature audio</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-system</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>系统 / 多 GPU / 混合显卡查询</p>
+  <code>scripts/install-infra.ps1 -Feature system</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra-novels</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>可选的书籍采集与资料卡工作流</p>
+  <code>scripts/install-infra.ps1 -Feature novels</code>
+</div>
+
+<div class="mini-card">
+  <strong>myloveou-infra</strong>
+  <span class="muted">python · 0.5.0</span>
+  <p>元包（extras 聚合）</p>
+  <code>scripts/install-infra.ps1 -Feature all</code>
+</div>
+
+<div class="mini-card">
+  <strong>@infra/vue</strong>
+  <span class="muted">npm · 0.5.0</span>
+  <p>Vue 3 通用方法 / composables / 组件</p>
+  <code>pnpm add @infra/vue</code>
+</div>
+
+<div class="mini-card">
+  <strong>@infra/video</strong>
+  <span class="muted">npm · 0.5.0</span>
+  <p>Remotion 模板 / 组件 / schema</p>
+  <code>pnpm add @infra/video</code>
+</div></div>
+
+  <h2>视频模板</h2>
+  <div class="grid">
+<div class="mini-card">
+  <strong>小说推荐</strong>
+  <span class="muted">novel-recommendation</span>
+  <p>封面、书名、作者/平台/字数、简介、标签、进度。</p>
+  <code>items[].data: author / platform / word_count / status</code>
+</div>
+
+<div class="mini-card">
+  <strong>商品展示</strong>
+  <span class="muted">product-showcase</span>
+  <p>封面、标题、价格/原价、店铺/库存、标签。</p>
+  <code>items[].data: price / original_price / currency / seller / stock</code>
+</div>
+
+<div class="mini-card">
+  <strong>代码模式示例</strong>
+  <span class="muted">code-example</span>
+  <p>独立 Remotion entry，用 Sequence + spring 直接组织三个镜头。</p>
+  <code>任意 props：title / subtitle / accent</code>
+</div></div>
+
+  <p class="footer">由 <code>python -m infra.catalog</code> 生成；请修改 <code>packages/infra-catalog/src/infra/catalog/project.json</code>，不要直接编辑本文件。<br>
+  机器可读：<a href="catalog.json">catalog.json</a> · <a href="catalog.min.json">catalog.min.json</a> · <a href="llms.txt">llms.txt</a></p>
+</main>
+<script>
+(function () {
+  var search = document.getElementById('search');
+  var layer = document.getElementById('layer-filter');
+  var kind = document.getElementById('kind-filter');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.capability-card'));
+  function apply() {
+    var q = (search.value || '').trim().toLowerCase();
+    var l = layer.value;
+    var k = kind.value;
+    cards.forEach(function (card) {
+      var match = (!q || card.dataset.search.indexOf(q) !== -1)
+        && (!l || card.dataset.layer === l)
+        && (!k || card.dataset.kind === k);
+      card.hidden = !match;
+    });
+  }
+  search.addEventListener('input', apply);
+  layer.addEventListener('change', apply);
+  kind.addEventListener('change', apply);
+})();
+</script>
+</body>
+</html>
