@@ -39,7 +39,7 @@ jobs:
           path: dist
       - name: Collect package wheels
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.INFRA_TOKEN }}
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
