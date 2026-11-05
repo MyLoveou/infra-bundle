@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # 从 GitHub Release 安装 myloveou-infra 的某个功能。
 # 用法：
 #   ./scripts/install-infra.sh

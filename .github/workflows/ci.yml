@@ -19,7 +19,6 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
       - run: python -m build --outdir dist
-      - run: python -m build --outdir dist
       - uses: actions/upload-artifact@v4
         with:
           name: meta-wheel
