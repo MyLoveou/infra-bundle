@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myloveou-infra"
+version = "0.5.0"
+description = "infra 元包：按 extras 安装核心 / 平台 / 服务 / 媒体 / 能力目录"
+requires-python = ">=3.11"
+dependencies = [
+    "myloveou-infra-core~=0.5.0",
+]
+
+[project.optional-dependencies]
+platforms = [
+    "myloveou-infra-platforms~=0.5.0",
+]
+service = [
+    "myloveou-infra-service~=0.5.0",
+]
+media = [
+    "myloveou-infra-media~=0.5.0",
+]
+metadata = [
+    "myloveou-infra-metadata~=0.5.0",
+]
+catalog = [
+    "myloveou-infra-catalog~=0.5.0",
+]
+watermark = [
+    "myloveou-infra-watermark~=0.5.0",
+]
+audio = [
+    "myloveou-infra-audio~=0.5.0",
+]
+system = [
+    "myloveou-infra-system~=0.5.0",
+]
+novels = [
+    "myloveou-infra-novels~=0.5.0",
+]
+release = [
+    "myloveou-infra-release~=0.5.0",
+]
+download = [
+    "yt-dlp>=2024.1",
+]
+all = [
+    "myloveou-infra-platforms~=0.5.0",
+    "myloveou-infra-service~=0.5.0",
+    "myloveou-infra-media~=0.5.0",
+    "myloveou-infra-metadata~=0.5.0",
+    "myloveou-infra-catalog~=0.5.0",
+    "myloveou-infra-watermark~=0.5.0",
+    "myloveou-infra-audio~=0.5.0",
+    "myloveou-infra-system~=0.5.0",
+    "myloveou-infra-novels~=0.5.0",
+    "myloveou-infra-release~=0.5.0",
+    "yt-dlp>=2024.1",
+]
+
+[tool.setuptools]
+packages = []

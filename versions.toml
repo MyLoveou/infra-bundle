@@ -1,0 +1,27 @@
+﻿version = "0.5.0"
+tag = "v0.5.0"
+
+[repos]
+core      = "MyLoveou/infra-core"
+platforms = "MyLoveou/infra-platforms"
+service   = "MyLoveou/infra-service"
+media     = "MyLoveou/infra-media"
+audio     = "MyLoveou/infra-audio"
+toolbox   = "MyLoveou/infra-toolbox"
+web       = "MyLoveou/infra-web"
+video     = "MyLoveou/infra-video"
+bundle    = "MyLoveou/infra-bundle"
+
+[packages]
+myloveou-infra-core      = "infra-core"
+myloveou-infra-platforms = "infra-platforms"
+myloveou-infra-service   = "infra-service"
+myloveou-infra-media     = "infra-media"
+myloveou-infra-metadata  = "infra-media"
+myloveou-infra-watermark = "infra-media"
+myloveou-infra-audio     = "infra-audio"
+myloveou-infra-system    = "infra-toolbox"
+myloveou-infra-catalog   = "infra-toolbox"
+myloveou-infra-release   = "infra-toolbox"
+myloveou-infra-novels    = "infra-toolbox"
+myloveou-infra           = "infra-bundle"
