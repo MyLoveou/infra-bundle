@@ -1,0 +1,90 @@
+version = 1
+
+[workspace]
+name = "infra"
+
+[[member]]
+name = "core"
+path = "infra-core"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-core.git"
+track = "main"
+
+[[member]]
+name = "platforms"
+path = "infra-platforms"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-platforms.git"
+track = "main"
+
+[[member]]
+name = "service"
+path = "infra-service"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-service.git"
+track = "main"
+
+[[member]]
+name = "media"
+path = "infra-media"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-media.git"
+track = "main"
+
+[[member]]
+name = "audio"
+path = "infra-audio"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-audio.git"
+track = "main"
+
+[[member]]
+name = "toolbox"
+path = "infra-toolbox"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-toolbox.git"
+track = "main"
+
+[[member]]
+name = "web"
+path = "infra-web"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-web.git"
+track = "main"
+
+[[member]]
+name = "video"
+path = "infra-video"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-video.git"
+track = "main"
+
+[[member]]
+name = "bundle"
+path = "infra-bundle"
+role = "editable"
+strategy = "clone"
+source = "git@github.com:MyLoveou/infra-bundle.git"
+track = "main"
+
+[[backup.target]]
+name = "e"
+kind = "local"
+repo = "E:/backup/infra-restic"
+password_file = "D:/Project/_archive/restic.pass"
+priority = 1
+
+[[backup.target]]
+name = "d"
+kind = "local"
+repo = "D:/Project/_backup/infra-restic"
+password_file = "D:/Project/_archive/restic.pass"
+priority = 2
