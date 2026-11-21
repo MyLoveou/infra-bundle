@@ -42,6 +42,9 @@ novels = [
 release = [
     "myloveou-infra-release~=0.5.0",
 ]
+tools = [
+    "myloveou-infra-tools~=0.5.0",
+]
 download = [
     "yt-dlp>=2024.1",
 ]
@@ -56,6 +59,7 @@ all = [
     "myloveou-infra-system~=0.5.0",
     "myloveou-infra-novels~=0.5.0",
     "myloveou-infra-release~=0.5.0",
+    "myloveou-infra-tools~=0.5.0",
     "yt-dlp>=2024.1",
 ]
 

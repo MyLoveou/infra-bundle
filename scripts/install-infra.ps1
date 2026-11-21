@@ -10,7 +10,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-infra.ps1 -Feature al
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('core', 'platforms', 'service', 'media', 'metadata', 'catalog', 'watermark', 'audio', 'system', 'novels', 'release', 'all')]
+    [ValidateSet('core', 'platforms', 'service', 'media', 'metadata', 'catalog', 'watermark', 'audio', 'system', 'novels', 'release', 'tools', 'all')]
     [string]$Feature = '',
 
     [string]$Version = 'latest',
@@ -47,6 +47,7 @@ $features = @(
     @{ Key = 'system'; Label = '系统 / GPU 信息' },
     @{ Key = 'novels'; Label = '小说工作流' },
     @{ Key = 'release'; Label = '发布工具' },
+    @{ Key = 'tools'; Label = '外部工具清单' },
     @{ Key = 'all'; Label = '全部' }
 )
 
@@ -62,6 +63,7 @@ $packageNames = @{
     system    = 'myloveou-infra-system'
     novels    = 'myloveou-infra-novels'
     release   = 'myloveou-infra-release'
+    tools     = 'myloveou-infra-tools'
     all       = 'myloveou-infra[all]'
 }
 

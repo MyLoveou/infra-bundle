@@ -32,13 +32,13 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$FEATURE" in
-  core|platforms|service|media|metadata|catalog|watermark|audio|system|novels|release|all) ;;
+  core|platforms|service|media|metadata|catalog|watermark|audio|system|novels|release|tools|all) ;;
   "")
     if [[ "$NO_PROMPT" -eq 1 ]]; then
       FEATURE="platforms"
     else
       echo "请选择要安装的功能："
-      select choice in core platforms service metadata media catalog watermark audio system novels release all; do
+      select choice in core platforms service metadata media catalog watermark audio system novels release tools all; do
         FEATURE="$choice"
         break
       done
@@ -59,6 +59,7 @@ case "$FEATURE" in
   system) PACKAGE="myloveou-infra-system" ;;
   novels) PACKAGE="myloveou-infra-novels" ;;
   release) PACKAGE="myloveou-infra-release" ;;
+  tools) PACKAGE="myloveou-infra-tools" ;;
   all) PACKAGE="myloveou-infra[all]" ;;
 esac
 
