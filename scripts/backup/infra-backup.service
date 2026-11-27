@@ -1,0 +1,15 @@
+[Unit]
+Description=infra website backup (MySQL + media + deploy config)
+Documentation=file:///usr/local/share/infra-backup/README.md
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment=BACKUP_ENV=/etc/infra-backup/backup.env
+ExecStart=/usr/local/bin/website-backup.sh
+Nice=10
+IOSchedulingClass=idle
+# 失败不重试，交给 timer 的 Persistent 与状态文件暴露
+TimeoutStartSec=2h
