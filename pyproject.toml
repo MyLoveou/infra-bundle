@@ -44,6 +44,10 @@ release = [
 ]
 tools = [
     "myloveou-infra-tools~=0.5.0",
+    "myloveou-infra-schedule~=0.5.0",
+]
+schedule = [
+    "myloveou-infra-schedule~=0.5.0",
 ]
 download = [
     "yt-dlp>=2024.1",
