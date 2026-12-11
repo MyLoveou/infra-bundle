@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "myloveou-infra"
-version = "0.5.0"
+version = "0.5.1"
 description = "infra 元包：按 extras 安装核心 / 平台 / 服务 / 媒体 / 能力目录"
 requires-python = ">=3.11"
 dependencies = [
