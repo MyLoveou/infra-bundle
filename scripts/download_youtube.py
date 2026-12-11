@@ -167,7 +167,7 @@ def main() -> int:
                 ok += 1
             else:
                 fail += 1
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError) as exc:
             fail += 1
             print(f"  失败：{type(exc).__name__}: {exc}", file=sys.stderr)
 

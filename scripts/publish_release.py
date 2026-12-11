@@ -44,7 +44,8 @@ class ReleaseError(RuntimeError):
 
 def run(cmd: str, cwd: Path) -> str:
     result = subprocess.run(
-        cmd, cwd=cwd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace"
+        cmd, check=False, cwd=cwd, shell=True, capture_output=True, text=True,
+        encoding="utf-8", errors="replace",
     )
     if result.returncode != 0:
         raise ReleaseError(f"{cwd.name}: `{cmd}` 失败\n{result.stdout[-2000:]}{result.stderr[-2000:]}")
@@ -189,7 +190,7 @@ def main() -> int:
     for repo in ORDER[:-1]:
         wait_release(repo, tag, version, packages.get(f"MyLoveou/{repo}", []), token)
 
-    print(f"\n[infra-bundle] 推送并打 tag（触发汇总发布）")
+    print("\n[infra-bundle] 推送并打 tag（触发汇总发布）")
     push_and_tag("infra-bundle", tag)
     wait_release("infra-bundle", tag, version, packages.get("MyLoveou/infra-bundle", []), token)
 
